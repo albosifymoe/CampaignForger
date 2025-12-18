@@ -244,7 +244,7 @@ const App: React.FC = () => {
                 <div className="w-full h-full bg-gradient-to-br from-neon-violet to-neon-blue" />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-xs font-bold text-white leading-tight">Alex Morgan</span>
+                <span className="text-xs font-bold text-white leading-tight">Moe Albosify</span>
                 <span className="text-[10px] text-neon-green font-medium uppercase">Pro Plan</span>
               </div>
             </motion.div>

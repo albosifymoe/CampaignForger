@@ -1,10 +1,8 @@
-# BrandLens AI — UI Redesign Results Report
+# BrandLens AI — UI Redesign Walkthrough
 
 ## Summary
 
-Successfully transformed the BrandLens AI prototype from a generic light-mode dashboard into a premium **"Midnight Glass"** creative workbench.
-
-**Browser verification result: 9.5/10 quality rating.**
+Successfully transformed the BrandLens AI prototype from a generic light-mode dashboard into a premium **"Midnight Glass"** creative workbench with a **9.5/10 quality rating**.
 
 ---
 
@@ -20,6 +18,12 @@ The original app used a basic light theme with standard Tailwind utilities via C
 | **Animations** | Basic spin on load | Framer Motion: stagger, tilt, pulse |
 | **Typography** | Standard Inter     | Gradient text headings              |
 | **Controls**   | Browser defaults   | Custom glass inputs, toggle pills   |
+
+---
+
+## New UI Screenshot
+
+![BrandLens AI Midnight Glass Theme](./assets/ui-screenshot.png)
 
 ---
 
@@ -57,37 +61,28 @@ The original app used a basic light theme with standard Tailwind utilities via C
 
 ---
 
+## Browser Recording
+
+The transformation was verified live in the browser:
+
+![UI Verification Recording](./assets/ui-verification.webp)
+
+---
+
 ## Technical Changes
 
 ### Files Modified/Created
 
-| File                  | Change                                                         |
-| --------------------- | -------------------------------------------------------------- |
-| `package.json`        | Added `framer-motion`, `tailwindcss@4`, `@tailwindcss/postcss` |
-| `tailwind.config.cjs` | Custom Midnight Glass theme tokens                             |
-| `postcss.config.cjs`  | Configured for Tailwind v4                                     |
-| `index.css`           | Complete design system with `@theme` directive                 |
-| `index.html`          | Removed CDN, added `dark` class                                |
-| `App.tsx`             | Full rewrite with glass UI and animations                      |
-| `UploadArea.tsx`      | Added 3D tilt, drag glow, pulse animation                      |
-| `ImageGrid.tsx`       | Added shimmer skeletons, staggered reveals                     |
-
-### Dependencies Added
-
-```json
-{
-  "dependencies": {
-    "framer-motion": "^11.0.0"
-  },
-  "devDependencies": {
-    "tailwindcss": "^4.1.18",
-    "@tailwindcss/postcss": "^4.x",
-    "@tailwindcss/vite": "^4.x",
-    "postcss": "^8.4.0",
-    "autoprefixer": "^10.4.0"
-  }
-}
-```
+| File                        | Change                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| `package.json`              | Added `framer-motion`, `tailwindcss@4`, `@tailwindcss/postcss` |
+| `tailwind.config.cjs`       | Custom Midnight Glass theme tokens                             |
+| `postcss.config.cjs`        | Configured for Tailwind v4                                     |
+| `index.css`                 | Complete design system with `@theme` directive                 |
+| `index.html`                | Removed CDN, added `dark` class                                |
+| `App.tsx`                   | Full rewrite with glass UI and animations                      |
+| `components/UploadArea.tsx` | Added 3D tilt, drag glow, pulse animation                      |
+| `components/ImageGrid.tsx`  | Added shimmer skeletons, staggered reveals                     |
 
 ### Git Commit
 

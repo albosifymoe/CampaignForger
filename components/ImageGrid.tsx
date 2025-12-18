@@ -108,7 +108,7 @@ const ImageGrid: React.FC<ImageGridProps> = ({ images, isLoading }) => {
               {/* Download button */}
               <motion.a
                 href={img.url}
-                download={`brandlens-${img.style.toLowerCase().replace(/\s+/g, '-')}.png`}
+                download={`campaignforger-${img.style.toLowerCase().replace(/\s+/g, '-')}.png`}
                 onClick={(e) => e.stopPropagation()}
                 initial={{ y: 10, opacity: 0 }}
                 whileHover={{ y: 0, opacity: 1, scale: 1.1 }}
