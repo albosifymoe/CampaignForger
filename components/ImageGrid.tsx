@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { saveAs } from 'file-saver';
 import { GeneratedImage } from '../types';
 
 interface ImageGridProps {
@@ -8,6 +9,70 @@ interface ImageGridProps {
 }
 
 const ImageGrid: React.FC<ImageGridProps> = ({ images, isLoading }) => {
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+
+  // Use File System Access API for Save As dialog (guaranteed correct filename)
+  const handleDownload = async (img: GeneratedImage) => {
+    const filename = `campaignforger-${img.style.toLowerCase().replace(/\s+/g, '-')}.png`;
+    setDownloadingId(img.id);
+
+    try {
+      // Extract base64 data and convert to Blob
+      const base64Data = img.url.split(',')[1];
+      if (!base64Data) {
+        throw new Error('Invalid image data URL');
+      }
+
+      const binaryString = atob(base64Data);
+      const bytes = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      const blob = new Blob([bytes], { type: 'image/png' });
+
+      // Try File System Access API first (opens native Save As dialog)
+      if ('showSaveFilePicker' in window) {
+        try {
+          const handle = await (window as any).showSaveFilePicker({
+            suggestedName: filename,
+            types: [{
+              description: 'PNG Image',
+              accept: { 'image/png': ['.png'] },
+            }],
+          });
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          console.log(`File saved: ${filename} (${(blob.size / 1024).toFixed(1)} KB)`);
+          return;
+        } catch (pickerError: any) {
+          // User cancelled the dialog - that's fine
+          if (pickerError.name === 'AbortError') {
+            console.log('Save cancelled by user');
+            return;
+          }
+          // For other errors, fall through to backup method
+          console.warn('showSaveFilePicker failed, using fallback:', pickerError);
+        }
+      }
+
+      // Fallback: Use anchor-based download (may still have filename issues)
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      console.log(`Download triggered: ${filename} (${(blob.size / 1024).toFixed(1)} KB)`);
+    } catch (error) {
+      console.error('Download failed:', error);
+      window.open(img.url, '_blank');
+    } finally {
+      setTimeout(() => setDownloadingId(null), 500);
+    }
+  };
   // Shimmer skeleton loader
   if (isLoading && images.length === 0) {
     return (
@@ -106,17 +171,21 @@ const ImageGrid: React.FC<ImageGridProps> = ({ images, isLoading }) => {
               </motion.div>
 
               {/* Download button */}
-              <motion.a
-                href={img.url}
-                download={`campaignforger-${img.style.toLowerCase().replace(/\s+/g, '-')}.png`}
-                onClick={(e) => e.stopPropagation()}
+              <motion.button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDownload(img);
+                }}
+                disabled={downloadingId === img.id}
                 initial={{ y: 10, opacity: 0 }}
                 whileHover={{ y: 0, opacity: 1, scale: 1.1 }}
                 transition={{ delay: 0.15 }}
-                className="w-12 h-12 rounded-full neon-button flex items-center justify-center"
+                className="w-12 h-12 rounded-full neon-button flex items-center justify-center disabled:opacity-50"
               >
-                <span className="material-symbols-outlined text-lg">download</span>
-              </motion.a>
+                <span className={`material-symbols-outlined text-lg ${downloadingId === img.id ? 'animate-spin' : ''}`}>
+                  {downloadingId === img.id ? 'sync' : 'download'}
+                </span>
+              </motion.button>
             </motion.div>
 
             {/* Glow border on hover */}

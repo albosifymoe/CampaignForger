@@ -90,29 +90,36 @@ const App: React.FC = () => {
         GenerationStyle.FLAT_LAY
       ];
 
-      const newImages: GeneratedImage[] = [];
-      for (let i = 0; i < styles.length; i++) {
-        const style = styles[i];
-        setStatusMessage(`Rendering ${style}...`);
-        setCurrentProgress(10 + ((i + 1) / styles.length) * 90);
-        try {
-          const url = await generateSocialImage(base64Image, analysis, style, prefs);
-          const newImg = {
-            id: Math.random().toString(36).substr(2, 9),
-            url,
-            style,
-            description: `Campaign asset for ${analysis.productType}`
-          };
-          newImages.push(newImg);
-          setGeneratedImages(prev => [newImg, ...prev]);
-        } catch (err: any) {
-          console.error(`Error generating ${style}:`, err);
-          if (err.message?.includes("Requested entity was not found")) {
-            setNeedsApiKey(true);
-            throw err;
-          }
-        }
-      }
+      // Fire all 4 generation requests in parallel for ~4x speedup
+      setStatusMessage('Generating all styles...');
+
+      const progressPerImage = 90 / styles.length; // Each image adds ~22.5% to the 90% generation phase
+
+      const promises = styles.map((style) =>
+        generateSocialImage(base64Image, analysis, style, prefs)
+          .then(url => {
+            // Success: add image immediately when it resolves (progressive display)
+            const newImg: GeneratedImage = {
+              id: Math.random().toString(36).substr(2, 9),
+              url,
+              style,
+              description: `Campaign asset for ${analysis.productType}`
+            };
+            setGeneratedImages(prev => [newImg, ...prev]);
+            setCurrentProgress(prev => Math.min(100, prev + progressPerImage));
+            return { status: 'fulfilled' as const, style };
+          })
+          .catch((err: any) => {
+            // Failure: log error but don't block other images
+            console.error(`Error generating ${style}:`, err);
+            if (err.message?.includes("Requested entity was not found")) {
+              setNeedsApiKey(true);
+            }
+            return { status: 'rejected' as const, style, error: err };
+          })
+      );
+
+      await Promise.all(promises);
     } catch (err: any) {
       setError(err.message || "Generation failed. Please try again.");
       if (err.message?.includes("Requested entity was not found")) {

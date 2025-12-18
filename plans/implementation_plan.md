@@ -95,3 +95,8 @@ The UI must feel like a **high-end creative workbench** — not a generic dashbo
 - Git commit: `afb2b99 feat: Implement Midnight Glass UI theme with Tailwind v4 and Framer Motion`
 
 See [walkthrough.md](./walkthrough.md) for screenshots and detailed results.
+
+### Debugging & Logic Updates
+- **Download Fix**: Implemented Vite middleware (`vite.config.ts`) to handle file downloads.
+  - Problem: Chrome ignores `download` attribute on Blob/Data URLs.
+  - Solution: POST base64 data to local dev server → Server responds with `Content-Disposition: attachment; filename="..."` → Browser respects filename working as a true file download.
