@@ -141,7 +141,7 @@ const ImageGrid: React.FC<ImageGridProps> = ({ images, isLoading }) => {
               delay: index * 0.1
             }}
             whileHover={{ scale: 1.02 }}
-            className="aspect-square rounded-2xl overflow-hidden relative group cursor-pointer glass-card-hover"
+            className={`aspect-square rounded-2xl overflow-hidden relative group cursor-pointer glass-card-hover stagger-offset`}
           >
             <img
               src={img.url}

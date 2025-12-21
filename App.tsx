@@ -157,6 +157,15 @@ const App: React.FC = () => {
           className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_80%_60%,rgba(34,211,238,0.08),transparent)]" />
+
+        {/* Geometric decorative overlays */}
+        <div className="geometric-dots" />
+        <div className="geometric-grid" />
+
+        {/* Floating decorative orbs for asymmetric visual interest */}
+        <div className="floating-orb orb-coral" style={{ top: '10%', left: '5%' }} />
+        <div className="floating-orb orb-amber" style={{ bottom: '20%', right: '10%' }} />
+        <div className="floating-orb orb-mint" style={{ top: '60%', left: '70%' }} />
       </div>
 
       {/* Floating Sidebar Dock */}
@@ -318,7 +327,7 @@ const App: React.FC = () => {
                   transition={{ delay: 0.2, type: 'spring', stiffness: 100 }}
                   className="lg:col-span-5 flex flex-col"
                 >
-                  <div className="glass-card p-6 h-full flex flex-col">
+                  <div className="glass-card glass-card-decorated p-6 h-full flex flex-col">
                     <div className="flex justify-between items-center mb-6">
                       <h2 className="text-lg font-bold text-white flex items-center gap-2 font-display">
                         <span className="material-symbols-outlined text-neon-violet">image</span>
@@ -350,7 +359,7 @@ const App: React.FC = () => {
                   className="lg:col-span-7 flex flex-col gap-6"
                 >
                   {/* Creative Controls */}
-                  <div className={`glass-card p-6 transition-all duration-300 ${!base64Image ? 'opacity-40 pointer-events-none' : ''}`}>
+                  <div className={`glass-card glass-card-decorated p-6 transition-all duration-300 ${!base64Image ? 'opacity-40 pointer-events-none' : ''}`}>
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-10 h-10 rounded-xl bg-neon-violet/20 text-neon-violet flex items-center justify-center">
                         <span className="material-symbols-outlined">tune</span>
@@ -376,28 +385,44 @@ const App: React.FC = () => {
                         </select>
                       </div>
 
-                      {/* Colors */}
+                      {/* Colors - with dynamic glow animation */}
                       <div className="space-y-3">
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Palette Accents</label>
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider interactive-label cursor-default">Palette Accents</label>
                         <div className="flex gap-3">
-                          <div className="flex-1 relative">
+                          <motion.div
+                            className="flex-1 color-picker-wrapper"
+                            style={{ '--picker-color': prefs.primaryColor } as React.CSSProperties}
+                            whileHover={{ scale: 1.03 }}
+                            whileTap={{ scale: 0.98 }}
+                          >
                             <input
                               type="color"
                               value={prefs.primaryColor}
                               onChange={e => setPrefs({ ...prefs, primaryColor: e.target.value })}
-                              className="w-full"
-                              style={{ boxShadow: `0 0 15px ${prefs.primaryColor}40` }}
+                              className="w-full color-glow"
+                              style={{
+                                boxShadow: `0 0 20px ${prefs.primaryColor}50, 0 0 40px ${prefs.primaryColor}25`,
+                                borderColor: `${prefs.primaryColor}60`
+                              }}
                             />
-                          </div>
-                          <div className="flex-1 relative">
+                          </motion.div>
+                          <motion.div
+                            className="flex-1 color-picker-wrapper"
+                            style={{ '--picker-color': prefs.secondaryColor } as React.CSSProperties}
+                            whileHover={{ scale: 1.03 }}
+                            whileTap={{ scale: 0.98 }}
+                          >
                             <input
                               type="color"
                               value={prefs.secondaryColor}
                               onChange={e => setPrefs({ ...prefs, secondaryColor: e.target.value })}
-                              className="w-full"
-                              style={{ boxShadow: `0 0 15px ${prefs.secondaryColor}40` }}
+                              className="w-full color-glow"
+                              style={{
+                                boxShadow: `0 0 20px ${prefs.secondaryColor}50, 0 0 40px ${prefs.secondaryColor}25`,
+                                borderColor: `${prefs.secondaryColor}60`
+                              }}
                             />
-                          </div>
+                          </motion.div>
                         </div>
                       </div>
 
@@ -486,20 +511,22 @@ const App: React.FC = () => {
                         )}
                       </motion.button>
 
-                      {/* Progress bar */}
+                      {/* Dramatic Progress bar */}
                       <AnimatePresence>
                         {(isAnalyzing || isGenerating) && (
                           <motion.div
                             initial={{ opacity: 0, scaleX: 0 }}
                             animate={{ opacity: 1, scaleX: 1 }}
                             exit={{ opacity: 0 }}
-                            className="mt-4 h-1 bg-glass-white rounded-full overflow-hidden"
+                            className="mt-4 progress-bar-dramatic"
                           >
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${currentProgress}%` }}
-                              className="h-full rounded-full"
-                              style={{ background: 'var(--gradient-primary)' }}
+                              className="progress-fill"
+                              style={{
+                                background: 'linear-gradient(90deg, var(--color-neon-violet), var(--color-neon-cyan), var(--color-neon-lime))',
+                              }}
                             />
                           </motion.div>
                         )}

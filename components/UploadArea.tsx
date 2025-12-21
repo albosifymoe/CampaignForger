@@ -172,6 +172,34 @@ const UploadArea: React.FC<UploadAreaProps> = ({ onImageSelected, disabled }) =>
                 or click to browse
               </span>
 
+              {/* Floating particles */}
+              <div className="floating-particles">
+                {[...Array(8)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="floating-particle"
+                    style={{
+                      left: `${15 + (i * 10)}%`,
+                      top: `${50 + (i % 3) * 15}%`,
+                      background: i % 2 === 0 ? 'var(--color-neon-violet)' : 'var(--color-neon-cyan)',
+                      width: i % 3 === 0 ? '6px' : '4px',
+                      height: i % 3 === 0 ? '6px' : '4px',
+                    }}
+                    animate={{
+                      y: [0, -20 - (i * 5), 0],
+                      x: [0, (i % 2 === 0 ? 10 : -10), 0],
+                      opacity: [0.3, 0.7, 0.3],
+                    }}
+                    transition={{
+                      duration: 3 + (i * 0.5),
+                      repeat: Infinity,
+                      delay: i * 0.3,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                ))}
+              </div>
+
               {/* Animated border glow */}
               <motion.div
                 className="absolute inset-0 rounded-3xl pointer-events-none"

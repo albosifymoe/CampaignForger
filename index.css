@@ -1,36 +1,49 @@
 @import "tailwindcss";
 
-/* Midnight Glass Theme Configuration */
+/* CampaignForger Theme: Coral Flame - Distinctive, warm, creative */
 @theme {
-  /* Color Palette */
-  --color-void: #050510;
-  --color-obsidian: #0a0a1a;
-  --color-slate-850: #1a1a2e;
-  --color-slate-900: #0f0f1a;
+  /* Base Colors - Deep warm charcoal */
+  --color-void: #0d0d0f;
+  --color-obsidian: #121216;
+  --color-slate-850: #1c1c22;
+  --color-slate-900: #15151a;
 
-  /* Neon Colors */
-  --color-neon-violet: #8b5cf6;
-  --color-neon-blue: #3b82f6;
-  --color-neon-cyan: #22d3ee;
-  --color-neon-pink: #ec4899;
-  --color-neon-green: #22c55e;
+  /* Primary Accent - Warm Coral/Flame */
+  --color-primary: #ff6b4a;
+  --color-primary-hover: #ff5535;
+  --color-primary-muted: rgba(255, 107, 74, 0.2);
 
-  /* Glass Colors */
-  --color-glass-light: rgba(255, 255, 255, 0.05);
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-glass-white: rgba(255, 255, 255, 0.08);
+  /* Secondary - Warm Amber/Gold */
+  --color-amber: #f59e0b;
+  --color-amber-soft: #fbbf24;
 
-  /* Legacy Colors for backwards compatibility */
-  --color-primary: #8b5cf6;
-  --color-primary-hover: #7c3aed;
-  --color-background-light: #EAF0F6;
-  --color-background-dark: #0a0a1a;
-  --color-card-light: #FFFFFF;
-  --color-card-dark: #1a1a2e;
-  --color-text-main: #f1f5f9;
-  --color-text-sub: #94a3b8;
-  --color-accent-green: #22c55e;
-  --color-accent-blue-soft: #1e3a5f;
+  /* Tertiary - Cool Mint (contrast accent) */
+  --color-mint: #34d399;
+  --color-mint-soft: #6ee7b7;
+
+  /* Neutral warmth */
+  --color-sand: #d4c4a8;
+  --color-cream: #f5f0e8;
+
+  /* Mapped to legacy names for backwards compat */
+  --color-neon-violet: #ff6b4a;
+  --color-neon-blue: #f59e0b;
+  --color-neon-cyan: #34d399;
+  --color-neon-pink: #ff5535;
+  --color-neon-green: #34d399;
+  --color-neon-lime: #fbbf24;
+
+  /* Glass Colors - subtle warm tint */
+  --color-glass-light: rgba(255, 255, 255, 0.04);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-white: rgba(255, 255, 255, 0.06);
+
+  /* Legacy compat */
+  --color-background-dark: #121216;
+  --color-card-dark: #1c1c22;
+  --color-text-main: #f5f0e8;
+  --color-text-sub: #a8a29e;
+  --color-accent-green: #34d399;
 
   /* Fonts */
   --font-display: 'Clash Display', sans-serif;
@@ -42,13 +55,13 @@
   --radius-3xl: 2rem;
   --radius-4xl: 2.5rem;
 
-  /* Shadows */
-  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-inner-soft: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-  --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.4);
-  --shadow-glow-lg: 0 0 40px rgba(139, 92, 246, 0.6);
-  --shadow-neon: 0 0 30px rgba(139, 92, 246, 0.5), 0 0 60px rgba(59, 130, 246, 0.3);
+  /* Shadows - warm coral glow */
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  --shadow-inner-soft: inset 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 20px rgba(255, 107, 74, 0.35);
+  --shadow-glow-lg: 0 0 40px rgba(255, 107, 74, 0.5);
+  --shadow-neon: 0 0 30px rgba(255, 107, 74, 0.4), 0 0 60px rgba(245, 158, 11, 0.25);
 
   /* Animations */
   --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -83,11 +96,11 @@
 
 @keyframes glow {
   0% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 20px rgba(255, 107, 74, 0.3);
   }
 
   100% {
-    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+    box-shadow: 0 0 40px rgba(255, 107, 74, 0.5);
   }
 }
 
@@ -110,11 +123,11 @@ html {
 
 body {
   background-color: var(--color-void);
-  color: white;
+  color: var(--color-cream);
   font-family: var(--font-sans);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(59, 130, 246, 0.1), transparent);
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 74, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(245, 158, 11, 0.08), transparent);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -148,12 +161,12 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.3);
+  background: rgba(255, 107, 74, 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.5);
+  background: rgba(255, 107, 74, 0.5);
 }
 
 /* Glass Card - The core UI element */
@@ -181,9 +194,9 @@ body::before {
 }
 
 .glass-card-hover:hover {
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: rgba(255, 107, 74, 0.3);
   box-shadow:
-    0 8px 40px rgba(139, 92, 246, 0.15),
+    0 8px 40px rgba(255, 107, 74, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -195,8 +208,8 @@ body::before {
   border-radius: var(--radius-2xl);
   font-weight: 600;
   color: white;
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #22d3ee 100%);
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  background: linear-gradient(135deg, #ff6b4a 0%, #f59e0b 50%, #34d399 100%);
+  box-shadow: 0 0 20px rgba(255, 107, 74, 0.4);
   transition: all 0.3s ease;
   animation: cta-glow 2s ease-in-out infinite alternate;
 }
@@ -229,17 +242,17 @@ body::before {
 
 @keyframes cta-glow {
   0% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 20px rgba(255, 107, 74, 0.4);
   }
 
   100% {
-    box-shadow: 0 0 35px rgba(139, 92, 246, 0.6), 0 0 60px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 35px rgba(255, 107, 74, 0.6), 0 0 60px rgba(245, 158, 11, 0.3);
   }
 }
 
 .neon-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 40px rgba(255, 107, 74, 0.6);
   animation: none;
 }
 
@@ -281,7 +294,7 @@ body::before {
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #22d3ee 100%);
+  background: linear-gradient(135deg, #ff6b4a 0%, #f59e0b 50%, #34d399 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -290,6 +303,82 @@ body::before {
 /* Pulsing glow effect */
 .pulse-glow {
   animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Dramatic progress bar */
+.progress-bar-dramatic {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar-dramatic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      var(--color-neon-violet) 0%,
+      var(--color-neon-blue) 25%,
+      var(--color-neon-cyan) 50%,
+      var(--color-neon-lime) 75%,
+      var(--color-neon-violet) 100%);
+  background-size: 200% 100%;
+  animation: progress-sweep 2s linear infinite;
+  border-radius: 9999px;
+}
+
+.progress-bar-dramatic .progress-fill {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 20px var(--color-neon-violet),
+    0 0 40px var(--color-neon-blue);
+}
+
+@keyframes progress-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Floating particles container */
+.floating-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-neon-violet);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: particle-float 4s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-30px) translateX(10px);
+    opacity: 0.8;
+  }
 }
 
 /* Glass input styling */
@@ -308,8 +397,8 @@ body::before {
 
 .glass-input:focus {
   outline: none;
-  border-color: rgba(139, 92, 246, 0.5);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  border-color: rgba(255, 107, 74, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.2);
 }
 
 /* Glass select styling */
@@ -332,8 +421,8 @@ body::before {
 
 .glass-select:focus {
   outline: none;
-  border-color: rgba(139, 92, 246, 0.5);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  border-color: rgba(255, 107, 74, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.2);
 }
 
 .glass-select option {
@@ -359,12 +448,12 @@ body::before {
   border: 2px dashed var(--color-glass-border);
   border-radius: var(--radius-3xl);
   transition: all 0.3s ease;
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255, 107, 74, 0.05) 0%, transparent 70%);
 }
 
 .upload-portal:hover {
-  border-color: rgba(139, 92, 246, 0.5);
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  border-color: rgba(255, 107, 74, 0.5);
+  background: radial-gradient(ellipse at center, rgba(255, 107, 74, 0.1) 0%, transparent 70%);
 }
 
 .upload-portal.has-image {
@@ -397,10 +486,10 @@ body::before {
 }
 
 .toggle-btn.active {
-  background: rgba(139, 92, 246, 0.2);
-  color: #8b5cf6;
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+  background: rgba(255, 107, 74, 0.2);
+  color: #ff6b4a;
+  border-color: rgba(255, 107, 74, 0.3);
+  box-shadow: 0 0 10px rgba(255, 107, 74, 0.2);
 }
 
 /* Custom range slider */
@@ -411,7 +500,7 @@ input[type="range"] {
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
-  background: linear-gradient(to right, #8b5cf6 0%, #3b82f6 50%, #22d3ee 100%);
+  background: linear-gradient(to right, #ff6b4a 0%, #f59e0b 50%, #34d399 100%);
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -422,8 +511,8 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: white;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
-  border: 3px solid #8b5cf6;
+  box-shadow: 0 0 10px rgba(255, 107, 74, 0.5);
+  border: 3px solid #ff6b4a;
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -432,8 +521,8 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: white;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
-  border: 3px solid #8b5cf6;
+  box-shadow: 0 0 10px rgba(255, 107, 74, 0.5);
+  border: 3px solid #ff6b4a;
 }
 
 /* Color picker styling */
@@ -460,5 +549,260 @@ input[type="color"]::-webkit-color-swatch {
 
 /* Backwards compatibility - gradient-bg from original */
 .gradient-bg {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #ff6b4a 0%, #f59e0b 100%);
+}
+
+/* =====================================================
+   PHASE 3: POLISH ENHANCEMENTS
+   ===================================================== */
+
+/* =============================================================================
+   1. CUSTOM CURSORS
+   ============================================================================= */
+
+/* Custom cursor container - follows mouse with smooth animation */
+.cursor-wrapper {
+  pointer-events: none;
+  position: fixed;
+  z-index: 99999;
+  mix-blend-mode: difference;
+}
+
+/* Target cursor for upload area */
+.cursor-target::after {
+  content: '';
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.cursor-target:hover::after {
+  opacity: 0.6;
+}
+
+/* Animated dot cursor for interactive elements */
+.interactive-cursor {
+  cursor: none;
+}
+
+/* Button/link cursor glow effect */
+button:not(:disabled):hover,
+.glass-card-hover:hover,
+.toggle-btn:hover,
+a:hover {
+  cursor: pointer;
+}
+
+/* Upload area crosshair cursor */
+.upload-portal:not(.has-image) {
+  cursor: crosshair;
+}
+
+/* =============================================================================
+   2. GEOMETRIC DECORATIVE ELEMENTS
+   ============================================================================= */
+
+/* Dot grid pattern overlay */
+.geometric-dots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle, rgba(255, 107, 74, 0.8) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle grid lines */
+.geometric-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.02;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Diagonal accent line */
+.diagonal-accent {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 74, 0.3), transparent);
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+/* =============================================================================
+   3. COLOR PICKER GLOW ANIMATION
+   ============================================================================= */
+
+/* Color picker container with dynamic glow */
+.color-picker-wrapper {
+  position: relative;
+  border-radius: var(--radius-xl);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.color-picker-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--radius-xl) + 3px);
+  background: var(--picker-color, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.color-picker-wrapper:hover::before,
+.color-picker-wrapper:focus-within::before {
+  opacity: 0.4;
+}
+
+.color-picker-wrapper:hover {
+  transform: scale(1.02);
+}
+
+/* Enhanced color input with glow */
+input[type="color"].color-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="color"].color-glow:hover,
+input[type="color"].color-glow:focus {
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* Animated color pulse ring */
+@keyframes color-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--picker-glow, rgba(255, 107, 74, 0.4));
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px var(--picker-glow, rgba(255, 107, 74, 0));
+  }
+}
+
+.color-picker-pulse {
+  animation: color-pulse 2s ease-in-out infinite;
+}
+
+/* =============================================================================
+   4. ASYMMETRICAL LAYOUT HELPERS
+   ============================================================================= */
+
+/* Offset card for visual interest */
+.card-offset-left {
+  transform: translateX(-8px);
+}
+
+.card-offset-right {
+  transform: translateX(8px);
+}
+
+/* Staggered grid items */
+.stagger-offset:nth-child(even) {
+  transform: translateY(12px);
+}
+
+/* Rotated accent element */
+.rotated-accent {
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+}
+
+.rotated-accent:hover {
+  transform: rotate(0deg);
+}
+
+/* Overlapping header effect */
+.header-overlap {
+  margin-bottom: -20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Floating decorative orbs */
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: orb-float 8s ease-in-out infinite;
+}
+
+@keyframes orb-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(10px, -15px) scale(1.05);
+  }
+
+  50% {
+    transform: translate(-5px, 10px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(-15px, -5px) scale(1.02);
+  }
+}
+
+.floating-orb.orb-coral {
+  background: var(--color-primary);
+  width: 200px;
+  height: 200px;
+}
+
+.floating-orb.orb-amber {
+  background: var(--color-amber);
+  width: 150px;
+  height: 150px;
+  animation-delay: -3s;
+}
+
+.floating-orb.orb-mint {
+  background: var(--color-mint);
+  width: 180px;
+  height: 180px;
+  animation-delay: -5s;
+}
+
+/* =============================================================================
+   5. ADDITIONAL MICRO-INTERACTIONS
+   ============================================================================= */
+
+/* Subtle border glow on focus for all interactive elements */
+.focus-glow:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.3), 0 0 20px rgba(255, 107, 74, 0.2);
+}
+
+/* Label hover effect */
+label.interactive-label {
+  transition: color 0.2s ease, letter-spacing 0.2s ease;
+}
+
+label.interactive-label:hover {
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
 }
