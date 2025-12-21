@@ -223,7 +223,7 @@ const App: React.FC = () => {
           className="h-20 flex items-center justify-between px-8 lg:px-12"
         >
           <div>
-            <h1 className="text-2xl font-bold gradient-text tracking-tight">
+            <h1 className="text-2xl font-bold gradient-text tracking-tight font-display">
               Create Campaign
             </h1>
             <p className="text-slate-500 text-sm mt-0.5">
@@ -282,7 +282,7 @@ const App: React.FC = () => {
                 >
                   <span className="material-symbols-outlined text-4xl text-neon-violet">key</span>
                 </motion.div>
-                <h2 className="text-2xl font-bold mb-4 gradient-text">API Key Required</h2>
+                <h2 className="text-2xl font-bold mb-4 gradient-text font-display">API Key Required</h2>
                 <p className="text-slate-400 mb-4 text-sm">
                   Select a billing-enabled API key to generate high-resolution campaign assets.
                 </p>
@@ -308,18 +308,19 @@ const App: React.FC = () => {
                 key="main"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
+                transition={{ staggerChildren: 0.15 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full"
               >
                 {/* Left Column: Source Image */}
                 <motion.div
-                  initial={{ x: -20, opacity: 0 }}
+                  initial={{ x: -30, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.1 }}
+                  transition={{ delay: 0.2, type: 'spring', stiffness: 100 }}
                   className="lg:col-span-5 flex flex-col"
                 >
                   <div className="glass-card p-6 h-full flex flex-col">
                     <div className="flex justify-between items-center mb-6">
-                      <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                      <h2 className="text-lg font-bold text-white flex items-center gap-2 font-display">
                         <span className="material-symbols-outlined text-neon-violet">image</span>
                         Product Source
                       </h2>
@@ -343,9 +344,9 @@ const App: React.FC = () => {
 
                 {/* Right Column: Controls & Assets */}
                 <motion.div
-                  initial={{ x: 20, opacity: 0 }}
+                  initial={{ x: 30, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.2 }}
+                  transition={{ delay: 0.35, type: 'spring', stiffness: 100 }}
                   className="lg:col-span-7 flex flex-col gap-6"
                 >
                   {/* Creative Controls */}
@@ -354,7 +355,7 @@ const App: React.FC = () => {
                       <div className="w-10 h-10 rounded-xl bg-neon-violet/20 text-neon-violet flex items-center justify-center">
                         <span className="material-symbols-outlined">tune</span>
                       </div>
-                      <h2 className="text-lg font-bold text-white">Creative Controls</h2>
+                      <h2 className="text-lg font-bold text-white font-display">Creative Controls</h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -524,7 +525,7 @@ const App: React.FC = () => {
                   {/* Campaign Assets */}
                   <div>
                     <div className="flex justify-between items-center mb-4 px-1">
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-white flex items-center gap-2 font-display">
                         <span className="material-symbols-outlined text-neon-violet text-lg">collections</span>
                         Campaign Assets
                       </h3>

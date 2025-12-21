@@ -33,7 +33,8 @@
   --color-accent-blue-soft: #1e3a5f;
 
   /* Fonts */
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Clash Display', sans-serif;
+  --font-sans: 'Satoshi', 'Inter', system-ui, sans-serif;
 
   /* Border Radius */
   --radius-xl: 1rem;
@@ -117,6 +118,23 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Noise/grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Display font utility */
+.font-display {
+  font-family: var(--font-display);
 }
 
 /* Scrollbar Styling */
@@ -180,11 +198,49 @@ body {
   background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #22d3ee 100%);
   box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
   transition: all 0.3s ease;
+  animation: cta-glow 2s ease-in-out infinite alternate;
+}
+
+/* CTA shimmer sweep effect */
+.neon-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 100%);
+  animation: cta-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes cta-shimmer {
+  0% {
+    left: -100%;
+  }
+
+  50%,
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes cta-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.6), 0 0 60px rgba(59, 130, 246, 0.3);
+  }
 }
 
 .neon-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+  animation: none;
 }
 
 .neon-button:active {
@@ -196,6 +252,11 @@ body {
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
+  animation: none;
+}
+
+.neon-button:disabled::after {
+  animation: none;
 }
 
 /* Shimmer skeleton for loading states */
