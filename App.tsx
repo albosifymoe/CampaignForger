@@ -32,6 +32,7 @@ const App: React.FC = () => {
     secondaryColor: '#3b82f6',
     theme: 'default',
     aspectRatio: '1:1',
+    imageSize: '1K',
     mood: 75,
     propsDensity: 'moderate'
   });
@@ -459,6 +460,22 @@ const App: React.FC = () => {
                         </div>
                       </div>
 
+                      {/* Resolution */}
+                      <div className="space-y-3">
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Resolution</label>
+                        <div className="toggle-group">
+                          {(['1K', '2K', '4K'] as const).map(size => (
+                            <button
+                              key={size}
+                              onClick={() => setPrefs({ ...prefs, imageSize: size })}
+                              className={`toggle-btn ${prefs.imageSize === size ? 'active' : ''}`}
+                            >
+                              {size}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
                       {/* Density */}
                       <div className="space-y-3">
                         <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Prop Density</label>
@@ -544,7 +561,7 @@ const App: React.FC = () => {
 
                       <div className="flex justify-center items-center gap-2 mt-4 text-xs text-slate-500 font-medium">
                         <span className="material-symbols-outlined text-sm text-neon-cyan">bolt</span>
-                        Estimated: ~12s • High Definition 1K
+                        Estimated: ~12s • {prefs.imageSize} Resolution
                       </div>
                     </div>
                   </div>

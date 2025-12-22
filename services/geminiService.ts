@@ -8,7 +8,7 @@ const MODEL_IMAGE = 'gemini-3-pro-image-preview';
 // Create a new GoogleGenAI instance right before making an API call to ensure it uses the most up-to-date API key.
 export async function analyzeProductImage(base64Image: string): Promise<AnalysisResult> {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-  
+
   const response = await ai.models.generateContent({
     model: MODEL_TEXT,
     contents: {
@@ -74,11 +74,11 @@ export async function generateSocialImage(
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
 
   const { lightingMood, texturePalette, backgroundStyle, compositionRule } = analysis.creativeDirection;
-  
+
   // Custom Color Logic
   const primaryColorHint = prefs.primaryColor ? `Use ${prefs.primaryColor} as the dominant accent color.` : `Use the product's natural palette: ${analysis.colors.join(', ')}.`;
   const secondaryColorHint = prefs.secondaryColor ? `Complement with ${prefs.secondaryColor}.` : `Harmonize colors based on the product aesthetic.`;
-  
+
   // Custom Theme Logic
   let themeAesthetic = '';
   if (prefs.theme === 'default') {
@@ -144,9 +144,10 @@ export async function generateSocialImage(
       ],
     },
     config: {
+      responseModalities: ['TEXT', 'IMAGE'],
       imageConfig: {
         aspectRatio: prefs.aspectRatio,
-        imageSize: "1K"
+        imageSize: prefs.imageSize || '1K'
       }
     },
   });

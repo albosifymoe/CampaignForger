@@ -11,6 +11,7 @@ export interface VisualPreferences {
   secondaryColor: string;
   theme: 'default' | 'modern_tech' | 'warm_lifestyle' | 'minimal_clean' | 'bold_vibrant' | 'luxury_premium';
   aspectRatio: '1:1' | '4:5' | '9:16' | '16:9';
+  imageSize: '1K' | '2K' | '4K';
   mood: number; // 0 (Calm) to 100 (Energetic)
   propsDensity: 'minimal' | 'moderate' | 'rich';
 }
