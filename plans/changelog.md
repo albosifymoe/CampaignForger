@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.2] - UI Theme Trimming - 2025-12-24
+
+### Changed
+- **Shadows**: Reduced glow intensity by ~50% across all shadow variables
+- **Button**: Removed pulsing `cta-glow` animation, now uses static subtle shadow
+- **Hover States**: Simplified to subtle lift + shadow increase (no neon glow)
+- **Toggle Buttons**: Active state uses background/border only, no glow
+- **Slider Thumb**: Changed from coral glow to neutral drop shadow
+- **Focus States**: Reduced to simple 2px ring
+
+### Removed
+- `@keyframes glow` and `@keyframes cta-glow` animations
+- `@keyframes color-pulse` animation
+- Floating orbs (`.floating-orb`, `@keyframes orb-float`)
+- `.pulse-glow` class functionality
+
 ## [1.1.1] - Image Config Fix - 2025-12-23
 
 ### Fixed

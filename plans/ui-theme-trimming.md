@@ -1,8 +1,29 @@
 # UI Theme Trimming — Subtle Refinement
 
 > **Type:** Sub-Plan (Feature-Level)  
-> **Status:** 📝 Draft  
+> **Status:** ✅ Complete  
 > **Goal:** Reduce glowing elements and overdone shadows while preserving the warm, premium aesthetic.
+
+---
+
+## Outcome
+
+**Completed:** 2025-12-24
+
+**What was done:**
+- ✅ Removed pulsing glow animations (`cta-glow`, `glow` keyframes)
+- ✅ Reduced all shadow variables by ~50%
+- ✅ Simplified button hover to subtle lift + shadow (no glow)
+- ✅ Removed floating orbs entirely
+- ✅ Toned down toggle, slider, color-picker, and focus glows
+- ✅ Updated Tailwind config to match
+
+**Preserved:**
+- Gradient text and button backgrounds
+- Glass card effects with backdrop blur
+- Shimmer skeleton animations
+- Noise texture overlay
+- Body background gradients
 
 ---
 
