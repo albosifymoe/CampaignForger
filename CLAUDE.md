@@ -43,7 +43,8 @@ CampaignForger is a single-page React 19 + TypeScript application that transform
 ├── types.ts                   # TypeScript interfaces and enums
 ├── components/
 │   ├── UploadArea.tsx         # Drag-drop image upload with base64 conversion
-│   └── ImageGrid.tsx          # Generated images gallery with download handling
+│   ├── ImageGrid.tsx          # Generated images gallery with download handling
+│   └── ImageLightbox.tsx      # Fullscreen image preview with navigation
 ├── services/
 │   └── geminiService.ts       # Gemini API integration layer
 ├── index.css                  # Tailwind v4 theme + custom glass components
@@ -151,6 +152,15 @@ Defined in both `index.css` (keyframes) and `tailwind.config.cjs`:
 - Progressive rendering as images complete generation
 - Download handling with File System Access API → anchor tag fallback
 - Animated entrance with Framer Motion (spring physics)
+- Integrates with ImageLightbox for fullscreen preview (click any image)
+
+### ImageLightbox.tsx
+- Fullscreen modal overlay for viewing generated images at full size
+- Keyboard navigation (Escape to close, Arrow keys to navigate)
+- Click outside or X button to close
+- Download button within the lightbox
+- Displays style name (e.g., "Lifestyle Context") as caption
+- Smooth enter/exit animations with Framer Motion's AnimatePresence
 
 ## Path Aliases
 
