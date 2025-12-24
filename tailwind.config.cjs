@@ -55,15 +55,14 @@ module.exports = {
                 'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.3)',
                 'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
                 'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.1)',
-                'glow': '0 0 20px rgba(139, 92, 246, 0.4)',
-                'glow-lg': '0 0 40px rgba(139, 92, 246, 0.6)',
-                'neon': '0 0 30px rgba(139, 92, 246, 0.5), 0 0 60px rgba(59, 130, 246, 0.3)',
+                'glow': '0 0 10px rgba(255, 107, 74, 0.15)',
+                'glow-lg': '0 0 20px rgba(255, 107, 74, 0.2)',
+                'neon': '0 0 15px rgba(255, 107, 74, 0.2)',
             },
             animation: {
                 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                 'float': 'float 6s ease-in-out infinite',
                 'shimmer': 'shimmer 2s linear infinite',
-                'glow': 'glow 2s ease-in-out infinite alternate',
                 'gradient': 'gradient 8s ease infinite',
                 'spin-slow': 'spin 3s linear infinite',
             },
@@ -75,10 +74,6 @@ module.exports = {
                 shimmer: {
                     '0%': { backgroundPosition: '-200% 0' },
                     '100%': { backgroundPosition: '200% 0' },
-                },
-                glow: {
-                    '0%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.3)' },
-                    '100%': { boxShadow: '0 0 40px rgba(139, 92, 246, 0.6)' },
                 },
                 gradient: {
                     '0%, 100%': { backgroundPosition: '0% 50%' },

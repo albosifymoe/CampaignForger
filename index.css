@@ -55,19 +55,18 @@
   --radius-3xl: 2rem;
   --radius-4xl: 2.5rem;
 
-  /* Shadows - warm coral glow */
+  /* Shadows - refined, subtle */
   --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
   --shadow-inner-soft: inset 0 2px 4px 0 rgba(0, 0, 0, 0.15);
-  --shadow-glow: 0 0 20px rgba(255, 107, 74, 0.35);
-  --shadow-glow-lg: 0 0 40px rgba(255, 107, 74, 0.5);
-  --shadow-neon: 0 0 30px rgba(255, 107, 74, 0.4), 0 0 60px rgba(245, 158, 11, 0.25);
+  --shadow-glow: 0 0 10px rgba(255, 107, 74, 0.15);
+  --shadow-glow-lg: 0 0 20px rgba(255, 107, 74, 0.2);
+  --shadow-neon: 0 0 15px rgba(255, 107, 74, 0.2);
 
   /* Animations */
   --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-shimmer: shimmer 2s linear infinite;
-  --animate-glow: glow 2s ease-in-out infinite alternate;
   --animate-gradient: gradient 8s ease infinite;
   --animate-spin-slow: spin 3s linear infinite;
 }
@@ -94,15 +93,7 @@
   }
 }
 
-@keyframes glow {
-  0% {
-    box-shadow: 0 0 20px rgba(255, 107, 74, 0.3);
-  }
-
-  100% {
-    box-shadow: 0 0 40px rgba(255, 107, 74, 0.5);
-  }
-}
+/* Removed @keyframes glow - was causing constant pulsing */
 
 @keyframes gradient {
 
@@ -200,7 +191,7 @@ body::before {
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Neon Button - Primary action */
+/* Primary Action Button - refined, no pulsing */
 .neon-button {
   position: relative;
   overflow: hidden;
@@ -209,12 +200,12 @@ body::before {
   font-weight: 600;
   color: white;
   background: linear-gradient(135deg, #ff6b4a 0%, #f59e0b 50%, #34d399 100%);
-  box-shadow: 0 0 20px rgba(255, 107, 74, 0.4);
+  box-shadow: 0 4px 12px rgba(255, 107, 74, 0.2);
   transition: all 0.3s ease;
-  animation: cta-glow 2s ease-in-out infinite alternate;
+  /* Removed: animation: cta-glow - was causing constant pulsing */
 }
 
-/* CTA shimmer sweep effect */
+/* Subtle shimmer sweep effect */
 .neon-button::after {
   content: '';
   position: absolute;
@@ -224,9 +215,9 @@ body::before {
   height: 100%;
   background: linear-gradient(90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.15) 50%,
       transparent 100%);
-  animation: cta-shimmer 3s ease-in-out infinite;
+  animation: cta-shimmer 4s ease-in-out infinite;
 }
 
 @keyframes cta-shimmer {
@@ -234,26 +225,17 @@ body::before {
     left: -100%;
   }
 
-  50%,
+  60%,
   100% {
     left: 100%;
   }
 }
 
-@keyframes cta-glow {
-  0% {
-    box-shadow: 0 0 20px rgba(255, 107, 74, 0.4);
-  }
-
-  100% {
-    box-shadow: 0 0 35px rgba(255, 107, 74, 0.6), 0 0 60px rgba(245, 158, 11, 0.3);
-  }
-}
+/* Removed @keyframes cta-glow - was causing pulsing effect */
 
 .neon-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(255, 107, 74, 0.6);
-  animation: none;
+  box-shadow: 0 6px 20px rgba(255, 107, 74, 0.3);
 }
 
 .neon-button:active {
@@ -265,7 +247,6 @@ body::before {
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
-  animation: none;
 }
 
 .neon-button:disabled::after {
@@ -300,10 +281,7 @@ body::before {
   background-clip: text;
 }
 
-/* Pulsing glow effect */
-.pulse-glow {
-  animation: glow 2s ease-in-out infinite alternate;
-}
+/* Removed pulse-glow animation - kept as placeholder for backwards compat */
 
 /* Dramatic progress bar */
 .progress-bar-dramatic {
@@ -334,9 +312,8 @@ body::before {
   z-index: 1;
   height: 100%;
   border-radius: 9999px;
-  box-shadow:
-    0 0 20px var(--color-neon-violet),
-    0 0 40px var(--color-neon-blue);
+  /* Reduced from heavy double-glow */
+  box-shadow: 0 0 8px var(--color-neon-violet);
 }
 
 @keyframes progress-sweep {
@@ -489,7 +466,7 @@ body::before {
   background: rgba(255, 107, 74, 0.2);
   color: #ff6b4a;
   border-color: rgba(255, 107, 74, 0.3);
-  box-shadow: 0 0 10px rgba(255, 107, 74, 0.2);
+  /* Removed glow - rely on bg/border for emphasis */
 }
 
 /* Custom range slider */
@@ -511,7 +488,7 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: white;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(255, 107, 74, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   border: 3px solid #ff6b4a;
 }
 
@@ -521,7 +498,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: white;
   cursor: pointer;
-  box-shadow: 0 0 10px rgba(255, 107, 74, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   border: 3px solid #ff6b4a;
 }
 
@@ -656,18 +633,18 @@ a:hover {
 .color-picker-wrapper::before {
   content: '';
   position: absolute;
-  inset: -3px;
-  border-radius: calc(var(--radius-xl) + 3px);
+  inset: -2px;
+  border-radius: calc(var(--radius-xl) + 2px);
   background: var(--picker-color, transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
-  filter: blur(8px);
+  filter: blur(4px);
   z-index: -1;
 }
 
 .color-picker-wrapper:hover::before,
 .color-picker-wrapper:focus-within::before {
-  opacity: 0.4;
+  opacity: 0.2;
 }
 
 .color-picker-wrapper:hover {
@@ -685,22 +662,7 @@ input[type="color"].color-glow:focus {
   transform: scale(1.02);
 }
 
-/* Animated color pulse ring */
-@keyframes color-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 var(--picker-glow, rgba(255, 107, 74, 0.4));
-  }
-
-  50% {
-    box-shadow: 0 0 0 8px var(--picker-glow, rgba(255, 107, 74, 0));
-  }
-}
-
-.color-picker-pulse {
-  animation: color-pulse 2s ease-in-out infinite;
-}
+/* Removed color-picker-pulse animation - was too distracting */
 
 /* =============================================================================
    4. ASYMMETRICAL LAYOUT HELPERS
@@ -737,64 +699,16 @@ input[type="color"].color-glow:focus {
   z-index: 10;
 }
 
-/* Floating decorative orbs */
-.floating-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.15;
-  pointer-events: none;
-  animation: orb-float 8s ease-in-out infinite;
-}
-
-@keyframes orb-float {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  25% {
-    transform: translate(10px, -15px) scale(1.05);
-  }
-
-  50% {
-    transform: translate(-5px, 10px) scale(0.95);
-  }
-
-  75% {
-    transform: translate(-15px, -5px) scale(1.02);
-  }
-}
-
-.floating-orb.orb-coral {
-  background: var(--color-primary);
-  width: 200px;
-  height: 200px;
-}
-
-.floating-orb.orb-amber {
-  background: var(--color-amber);
-  width: 150px;
-  height: 150px;
-  animation-delay: -3s;
-}
-
-.floating-orb.orb-mint {
-  background: var(--color-mint);
-  width: 180px;
-  height: 180px;
-  animation-delay: -5s;
-}
+/* Removed floating orbs - too distracting */
 
 /* =============================================================================
    5. ADDITIONAL MICRO-INTERACTIONS
    ============================================================================= */
 
-/* Subtle border glow on focus for all interactive elements */
+/* Focus states - simplified */
 .focus-glow:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.3), 0 0 20px rgba(255, 107, 74, 0.2);
+  box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.25);
 }
 
 /* Label hover effect */
