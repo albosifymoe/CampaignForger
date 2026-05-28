@@ -27,8 +27,26 @@ function mapAspectRatioToSize(aspectRatio: '1:1' | '4:5' | '9:16' | '16:9'): str
     case '9:16':
       return '1024x1536';
     case '4:5':
+      return '1024x1536'; // Closest portrait ratio supported by gpt-image-1
     default:
-      return '1024x1024'; // Fallback to square
+      return '1024x1024';
+  }
+}
+
+/**
+ * Maps the UI resolution setting to the gpt-image-1 quality parameter.
+ * gpt-image-1 has fixed pixel sizes, so resolution is expressed as rendering fidelity.
+ */
+function mapImageSizeToQuality(imageSize: '1K' | '2K' | '4K'): string {
+  switch (imageSize) {
+    case '1K':
+      return 'low';
+    case '2K':
+      return 'medium';
+    case '4K':
+      return 'high';
+    default:
+      return 'medium';
   }
 }
 
@@ -228,7 +246,7 @@ export async function generateOpenAIImage(
   formData.append('image', imageBlob, 'product.png');
   formData.append('prompt', prompt);
   formData.append('size', mapAspectRatioToSize(prefs.aspectRatio));
-  formData.append('response_format', 'b64_json');
+  formData.append('quality', mapImageSizeToQuality(prefs.imageSize));
 
   const response = await fetch('https://api.openai.com/v1/images/edits', {
     method: 'POST',
