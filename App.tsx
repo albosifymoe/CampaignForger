@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import UploadArea from './components/UploadArea';
 import ImageGrid from './components/ImageGrid';
 import { GeneratedImage, GenerationStyle, AnalysisResult, VisualPreferences } from './types';
-import { analyzeProductImage, generateSocialImage } from './services/geminiService';
+import { analyzeProductImage } from './services/geminiService';
+import { generateOpenAIImage } from './services/openaiService';
 
 // AIStudio interface for API key management
 interface AIStudio {
@@ -97,7 +98,7 @@ const App: React.FC = () => {
       const progressPerImage = 90 / styles.length; // Each image adds ~22.5% to the 90% generation phase
 
       const promises = styles.map((style) =>
-        generateSocialImage(base64Image, analysis, style, prefs)
+        generateOpenAIImage(base64Image, analysis, style, prefs)
           .then(url => {
             // Success: add image immediately when it resolves (progressive display)
             const newImg: GeneratedImage = {

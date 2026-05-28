@@ -1,0 +1,140 @@
+import { AnalysisResult, GenerationStyle, VisualPreferences } from "../types";
+
+const MODEL_IMAGE = 'gpt-image-1';
+
+/**
+ * Converts a raw base64 string (without data URL headers) into a binary Blob.
+ */
+function base64ToBlob(base64: string, mimeType: string = 'image/png'): Blob {
+  const byteCharacters = atob(base64);
+  const byteNumbers = new Array(byteCharacters.length);
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+  return new Blob([byteArray], { type: mimeType });
+}
+
+/**
+ * Maps standard visual preference aspect ratios to OpenAI GPT Image supported dimensions.
+ */
+function mapAspectRatioToSize(aspectRatio: '1:1' | '4:5' | '9:16' | '16:9'): string {
+  switch (aspectRatio) {
+    case '1:1':
+      return '1024x1024';
+    case '16:9':
+      return '1536x1024';
+    case '9:16':
+      return '1024x1536';
+    case '4:5':
+    default:
+      return '1024x1024'; // Fallback to square
+  }
+}
+
+/**
+ * Generates an image using OpenAI's native multimodal autoregressive "gpt-image-1" editing API.
+ * This directly uploads the product photo and applies our stylized scene around it.
+ */
+export async function generateOpenAIImage(
+  base64Image: string,
+  analysis: AnalysisResult,
+  style: GenerationStyle,
+  prefs: VisualPreferences
+): Promise<string> {
+  const apiKey = process.env.OPENAI_API_KEY || '';
+
+  if (!apiKey || apiKey === 'YOUR_OPENAI_KEY_HERE') {
+    throw new Error("OpenAI API Key is missing. Please add your key to .env.local");
+  }
+
+  const { lightingMood, texturePalette, backgroundStyle, compositionRule } = analysis.creativeDirection;
+
+  // Colors Logic
+  const primaryColorHint = prefs.primaryColor ? `Use ${prefs.primaryColor} as the dominant accent color.` : `Use the product's natural colors: ${analysis.colors.join(', ')}.`;
+  const secondaryColorHint = prefs.secondaryColor ? `Complement with ${prefs.secondaryColor}.` : `Harmonize colors based on the product aesthetic.`;
+
+  // Campaign Theme Logic
+  let themeAesthetic = '';
+  if (prefs.theme === 'default') {
+    themeAesthetic = `Aesthetic: ${lightingMood} lighting. Textures: ${texturePalette}. Setting: ${backgroundStyle}.`;
+  } else {
+    const themeMaps: Record<string, string> = {
+      modern_tech: 'Clean, futuristic, high-contrast lighting, brushed metal and glass textures.',
+      warm_lifestyle: 'Golden hour warmth, organic textures like wood and linen, cozy home settings.',
+      minimal_clean: 'Monochromatic, vast negative space, soft shadows, pristine surfaces.',
+      bold_vibrant: 'High energy, saturated colors, hard shadows, dynamic pop-art influences.',
+      luxury_premium: 'Dark, sophisticated, dramatic rim lighting, marble and velvet textures.'
+    };
+    themeAesthetic = themeMaps[prefs.theme];
+  }
+
+  // Mood & Props Density
+  const moodDescription = prefs.mood > 60 ? 'Dynamic, energetic, sharp angles, and intense lighting.' : 'Serene, calm, soft transitions, and stable balanced compositions.';
+  const densityDescription = {
+    minimal: 'Empty minimalist environment, focusing purely on the hero product.',
+    moderate: 'A few tasteful, high-quality complementary props.',
+    rich: 'A lush, detailed scene filled with curated accessories and atmospheric elements.'
+  }[prefs.propsDensity];
+
+  let styleSpecifics = '';
+  switch (style) {
+    case GenerationStyle.LIFESTYLE:
+      styleSpecifics = `Professional Lifestyle: Product in context for ${analysis.targetAudience}. Organic and aspirational.`;
+      break;
+    case GenerationStyle.IN_ACTION:
+      styleSpecifics = `In-Action: Candid movement, hands interacting with the ${analysis.productType}. Focus on tactile engagement.`;
+      break;
+    case GenerationStyle.POV:
+      styleSpecifics = `POV: Viewer's perspective holding the product. High bokeh background, extreme detail on the hero.`;
+      break;
+    case GenerationStyle.FLAT_LAY:
+      styleSpecifics = `Flat Lay: Top-down artistic arrangement. Symmetrical and curated.`;
+      break;
+  }
+
+  // Combine prompt
+  const prompt = `A professional commercial campaign asset for ${analysis.productType}. 
+  Category: ${analysis.category.replace('_', ' ')}. 
+  ${themeAesthetic}
+  ${primaryColorHint} ${secondaryColorHint}
+  Mood: ${moodDescription}
+  Props: ${densityDescription}
+  Composition: ${compositionRule}.
+  ${styleSpecifics} 
+  Maintain the EXACT packaging details, labels, text, branding, and shape of the original product image.
+  Do not distort the main product. High-end professional photography. No watermarks, no added text.`;
+
+  // Prepare FormData for multipart/form-data submission
+  const imageBlob = base64ToBlob(base64Image, 'image/png');
+  const formData = new FormData();
+  formData.append('model', MODEL_IMAGE);
+  formData.append('image', imageBlob, 'product.png');
+  formData.append('prompt', prompt);
+  formData.append('size', mapAspectRatioToSize(prefs.aspectRatio));
+  formData.append('response_format', 'b64_json');
+
+  const response = await fetch('https://api.openai.com/v1/images/edits', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: formData
+  });
+
+  if (!response.ok) {
+    const errorDetails = await response.json().catch(() => ({}));
+    const errorMessage = errorDetails.error?.message || `HTTP error! status: ${response.status}`;
+    console.error('OpenAI API Error details:', errorDetails);
+    throw new Error(`OpenAI Generation Failed: ${errorMessage}`);
+  }
+
+  const result = await response.json();
+  const base64Data = result.data?.[0]?.b64_json;
+
+  if (!base64Data) {
+    throw new Error("OpenAI GPT Image generation failed: No image data returned.");
+  }
+
+  return `data:image/png;base64,${base64Data}`;
+}
