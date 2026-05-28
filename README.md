@@ -129,9 +129,7 @@ Want to showcase your actual running app inside this README? It's incredibly eas
 
 ---
 
-## 🔒 Security & API Safety
 
-Your security is paramount. The `.gitignore` file includes `*.local` rules, ensuring your `.env.local` (containing your private OpenAI API Key) **never** gets tracked or uploaded to GitHub. The project remains fully open-source while keeping your billing safe.
 
 ---
 
