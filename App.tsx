@@ -3,20 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import UploadArea from './components/UploadArea';
 import ImageGrid from './components/ImageGrid';
 import { GeneratedImage, GenerationStyle, AnalysisResult, VisualPreferences } from './types';
-import { analyzeProductImage } from './services/geminiService';
-import { generateOpenAIImage } from './services/openaiService';
-
-// AIStudio interface for API key management
-interface AIStudio {
-  hasSelectedApiKey: () => Promise<boolean>;
-  openSelectKey: () => Promise<void>;
-}
-
-declare global {
-  interface Window {
-    aistudio: AIStudio;
-  }
-}
+import { analyzeProductImageOpenAI, generateOpenAIImage } from './services/openaiService';
 
 const App: React.FC = () => {
   const [base64Image, setBase64Image] = useState<string | null>(null);
@@ -25,8 +12,28 @@ const App: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
-  const [needsApiKey, setNeedsApiKey] = useState(false);
   const [currentProgress, setCurrentProgress] = useState(0);
+
+  // Read OpenAI API Key from LocalStorage as custom override
+  const [customApiKey, setCustomApiKey] = useState<string>(() => {
+    return localStorage.getItem('cf_openai_api_key') || '';
+  });
+  const [needsApiKey, setNeedsApiKey] = useState(false);
+
+  useEffect(() => {
+    const hasEnvKey = !!process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY !== 'YOUR_OPENAI_KEY_HERE';
+    const hasStoredKey = !!customApiKey;
+    setNeedsApiKey(!hasEnvKey && !hasStoredKey);
+  }, [customApiKey]);
+
+  const handleSaveApiKey = (key: string) => {
+    const trimmed = key.trim();
+    if (trimmed) {
+      localStorage.setItem('cf_openai_api_key', trimmed);
+      setCustomApiKey(trimmed);
+      setNeedsApiKey(false);
+    }
+  };
 
   const [prefs, setPrefs] = useState<VisualPreferences>({
     primaryColor: '#8b5cf6',
@@ -38,23 +45,6 @@ const App: React.FC = () => {
     propsDensity: 'moderate'
   });
 
-  useEffect(() => {
-    const checkKey = async () => {
-      if (window.aistudio && typeof window.aistudio.hasSelectedApiKey === 'function') {
-        const hasKey = await window.aistudio.hasSelectedApiKey();
-        setNeedsApiKey(!hasKey);
-      }
-    };
-    checkKey();
-  }, []);
-
-  const handleSelectKey = async () => {
-    if (window.aistudio && typeof window.aistudio.openSelectKey === 'function') {
-      await window.aistudio.openSelectKey();
-      setNeedsApiKey(false);
-    }
-  };
-
   const handleImageSelected = (base64: string) => {
     setBase64Image(base64);
     setGeneratedImages([]);
@@ -65,12 +55,10 @@ const App: React.FC = () => {
   const handleGenerate = async () => {
     if (!base64Image) return;
 
-    if (window.aistudio && typeof window.aistudio.hasSelectedApiKey === 'function') {
-      const hasKey = await window.aistudio.hasSelectedApiKey();
-      if (!hasKey) {
-        setNeedsApiKey(true);
-        return;
-      }
+    const activeKey = customApiKey || process.env.OPENAI_API_KEY || '';
+    if (!activeKey || activeKey === 'YOUR_OPENAI_KEY_HERE') {
+      setNeedsApiKey(true);
+      return;
     }
 
     try {
@@ -79,7 +67,8 @@ const App: React.FC = () => {
       setGeneratedImages([]);
       setCurrentProgress(0);
       setStatusMessage('Analyzing product aesthetics...');
-      const analysis = await analyzeProductImage(base64Image);
+      
+      const analysis = await analyzeProductImageOpenAI(base64Image, activeKey);
 
       setIsAnalyzing(false);
       setIsGenerating(true);
@@ -98,7 +87,7 @@ const App: React.FC = () => {
       const progressPerImage = 90 / styles.length; // Each image adds ~22.5% to the 90% generation phase
 
       const promises = styles.map((style) =>
-        generateOpenAIImage(base64Image, analysis, style, prefs)
+        generateOpenAIImage(base64Image, analysis, style, prefs, activeKey)
           .then(url => {
             // Success: add image immediately when it resolves (progressive display)
             const newImg: GeneratedImage = {
@@ -114,9 +103,6 @@ const App: React.FC = () => {
           .catch((err: any) => {
             // Failure: log error but don't block other images
             console.error(`Error generating ${style}:`, err);
-            if (err.message?.includes("Requested entity was not found")) {
-              setNeedsApiKey(true);
-            }
             return { status: 'rejected' as const, style, error: err };
           })
       );
@@ -124,9 +110,6 @@ const App: React.FC = () => {
       await Promise.all(promises);
     } catch (err: any) {
       setError(err.message || "Generation failed. Please try again.");
-      if (err.message?.includes("Requested entity was not found")) {
-        setNeedsApiKey(true);
-      }
     } finally {
       setIsGenerating(false);
       setIsAnalyzing(false);
@@ -278,41 +261,52 @@ const App: React.FC = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="max-w-md mx-auto mt-20 glass-card p-10 text-center"
+                className="max-w-md mx-auto mt-20 glass-card p-10 text-center space-y-6"
               >
                 <motion.div
-                  animate={{
-                    boxShadow: [
-                      '0 0 20px rgba(139, 92, 246, 0.3)',
-                      '0 0 40px rgba(139, 92, 246, 0.5)',
-                      '0 0 20px rgba(139, 92, 246, 0.3)',
-                    ]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="w-20 h-20 rounded-full bg-neon-violet/20 flex items-center justify-center mx-auto mb-6"
+                  className="w-20 h-20 rounded-full bg-neon-violet/20 flex items-center justify-center mx-auto"
                 >
                   <span className="material-symbols-outlined text-4xl text-neon-violet">key</span>
                 </motion.div>
-                <h2 className="text-2xl font-bold mb-4 gradient-text font-display">API Key Required</h2>
-                <p className="text-slate-400 mb-4 text-sm">
-                  Select a billing-enabled API key to generate high-resolution campaign assets.
-                </p>
+                <div>
+                  <h2 className="text-2xl font-bold mb-2 gradient-text font-display">OpenAI API Key</h2>
+                  <p className="text-slate-400 text-sm">
+                    Enter your OpenAI API key to start creating ultra-premium marketing campaign assets.
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  <input
+                    type="password"
+                    placeholder="sk-proj-..."
+                    defaultValue={customApiKey}
+                    className="glass-input w-full text-center"
+                    id="openai-key-input"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        handleSaveApiKey((e.target as HTMLInputElement).value);
+                      }
+                    }}
+                  />
+                  <motion.button
+                    onClick={() => {
+                      const input = document.getElementById('openai-key-input') as HTMLInputElement;
+                      if (input) handleSaveApiKey(input.value);
+                    }}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full neon-button py-4 text-base font-bold"
+                  >
+                    Save & Continue
+                  </motion.button>
+                </div>
                 <a
-                  href="https://ai.google.dev/gemini-api/docs/billing"
+                  href="https://platform.openai.com/api-keys"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neon-cyan text-xs font-bold block mb-8 hover:underline"
+                  className="text-neon-cyan text-xs font-bold block hover:underline"
                 >
-                  Learn about Gemini API billing →
+                  Get your OpenAI API key →
                 </a>
-                <motion.button
-                  onClick={handleSelectKey}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full neon-button py-4 text-lg font-bold"
-                >
-                  Select API Key
-                </motion.button>
               </motion.div>
             ) : (
               <motion.div
@@ -562,7 +556,7 @@ const App: React.FC = () => {
 
                       <div className="flex justify-center items-center gap-2 mt-4 text-xs text-slate-500 font-medium">
                         <span className="material-symbols-outlined text-sm text-neon-cyan">bolt</span>
-                        Estimated: ~12s • {prefs.imageSize} Resolution
+                        Estimated: ~15s • OpenAI GPT Image Engine
                       </div>
                     </div>
                   </div>

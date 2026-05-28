@@ -33,6 +33,121 @@ function mapAspectRatioToSize(aspectRatio: '1:1' | '4:5' | '9:16' | '16:9'): str
 }
 
 /**
+ * Performs high-speed product vision analysis using OpenAI's gpt-4o-mini model.
+ * Enforces a strict JSON Schema output to ensure type-safe parsing.
+ */
+export async function analyzeProductImageOpenAI(
+  base64Image: string,
+  customApiKey?: string
+): Promise<AnalysisResult> {
+  const apiKey = customApiKey || process.env.OPENAI_API_KEY || '';
+
+  if (!apiKey || apiKey === 'YOUR_OPENAI_KEY_HERE') {
+    throw new Error("OpenAI API Key is missing. Please add your key to .env.local or enter it in the settings.");
+  }
+
+  const prompt = `You are a world-class Creative Director for a top ad agency. 
+  Analyze this product photo. 
+  1. Identify product type. 
+  2. Categorize it (food_beverage, tech_electronics, beauty_fashion, home_lifestyle, or other). 
+  3. Determine its visual DNA (colors, materials, packaging).
+  4. Create a 'Creative Direction' JSON block. 
+     - lightingMood: define a specific lighting style used in high-end ads for this category (e.g., 'Diffused Morning Light' for home, 'Chiaroscuro' for premium spirits, 'Neon Accents' for gaming tech).
+     - texturePalette: complementary materials for the environment (e.g., 'Rough Oak and Slate' or 'Polished Glass and Anodized Aluminum').
+     - backgroundStyle: the specific setting (e.g., 'Minimalist Loft' or 'High-End Boutique Lab').
+     - compositionRule: a photography rule (e.g., 'Rule of Thirds with Bokeh' or 'Deep Depth of Field').
+  Return strictly conformant JSON.`;
+
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: prompt
+            },
+            {
+              type: 'image_url',
+              image_url: {
+                url: `data:image/png;base64,${base64Image}`
+              }
+            }
+          ]
+        }
+      ],
+      response_format: {
+        type: 'json_schema',
+        json_schema: {
+          name: "analysis_result",
+          strict: true,
+          schema: {
+            type: "object",
+            properties: {
+              productType: { type: "string" },
+              category: {
+                type: "string",
+                enum: ["food_beverage", "tech_electronics", "beauty_fashion", "home_lifestyle", "other"]
+              },
+              colors: {
+                type: "array",
+                items: { type: "string" }
+              },
+              packagingStyle: { type: "string" },
+              targetAudience: { type: "string" },
+              visualCues: { type: "string" },
+              creativeDirection: {
+                type: "object",
+                properties: {
+                  lightingMood: { type: "string" },
+                  texturePalette: { type: "string" },
+                  backgroundStyle: { type: "string" },
+                  compositionRule: { type: "string" }
+                },
+                required: ["lightingMood", "texturePalette", "backgroundStyle", "compositionRule"],
+                additionalProperties: false
+              }
+            },
+            required: [
+              "productType",
+              "category",
+              "colors",
+              "packagingStyle",
+              "targetAudience",
+              "visualCues",
+              "creativeDirection"
+            ],
+            additionalProperties: false
+          }
+        }
+      }
+    })
+  });
+
+  if (!response.ok) {
+    const errorDetails = await response.json().catch(() => ({}));
+    const errorMessage = errorDetails.error?.message || `HTTP error! status: ${response.status}`;
+    throw new Error(`OpenAI Analysis Failed: ${errorMessage}`);
+  }
+
+  const result = await response.json();
+  const textResponse = result.choices?.[0]?.message?.content;
+
+  if (!textResponse) {
+    throw new Error("OpenAI product analysis failed: No description returned.");
+  }
+
+  return JSON.parse(textResponse);
+}
+
+/**
  * Generates an image using OpenAI's native multimodal autoregressive "gpt-image-1" editing API.
  * This directly uploads the product photo and applies our stylized scene around it.
  */
@@ -40,12 +155,13 @@ export async function generateOpenAIImage(
   base64Image: string,
   analysis: AnalysisResult,
   style: GenerationStyle,
-  prefs: VisualPreferences
+  prefs: VisualPreferences,
+  customApiKey?: string
 ): Promise<string> {
-  const apiKey = process.env.OPENAI_API_KEY || '';
+  const apiKey = customApiKey || process.env.OPENAI_API_KEY || '';
 
   if (!apiKey || apiKey === 'YOUR_OPENAI_KEY_HERE') {
-    throw new Error("OpenAI API Key is missing. Please add your key to .env.local");
+    throw new Error("OpenAI API Key is missing. Please add your key to .env.local or enter it in the settings.");
   }
 
   const { lightingMood, texturePalette, backgroundStyle, compositionRule } = analysis.creativeDirection;
